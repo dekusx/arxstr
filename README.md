@@ -1,5 +1,10 @@
 # arxstr
 
+[![CI](https://github.com/dekusx/arxstr/actions/workflows/ci.yml/badge.svg)](https://github.com/dekusx/arxstr/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-blue)
+![header-only](https://img.shields.io/badge/header--only-yes-brightgreen)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
 Single-header C++20 compile-time string encryption. Drop `vendor/arxstr.hpp` into a project and forget about plain `xorstr`.
 
 Standard xorstr headers get chewed up fast these days. They stick the ciphertext and the key right next to each other on the stack, xor them once, and call it a day. FLOSS, Unicorn/Qiling scripts, and half-decent IDA plugins dump every string in the binary without breaking a sweat. Worse, without volatile barriers MSVC `/O2` likes to constant-fold the whole thing straight back into `.rdata`.
