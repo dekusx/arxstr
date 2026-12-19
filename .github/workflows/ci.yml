@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  posix:
+    name: ${{ matrix.cxx }} (Linux)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build example
+        run: ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Werror src/main.cpp -o arxstr_demo
+      - name: Run example
+        run: ./arxstr_demo
+
+  windows:
+    name: MSVC (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build example
+        run: cl /nologo /std:c++20 /W4 /WX /O2 /EHsc /MT src\main.cpp /Fe:arxstr_demo.exe
+      - name: Run example
+        run: .\arxstr_demo.exe
